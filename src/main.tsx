@@ -9,6 +9,7 @@ import { ComponentDocPage } from './pages/docs/components/component-doc-page.tsx
 import { FontsPage } from './pages/docs/fonts-page.tsx'
 import { GetStartedPage } from './pages/docs/get-started-page.tsx'
 import { ChangelogPage } from './pages/docs/changelog-page.tsx'
+import { firstComponentSlug } from './docs/registry.ts'
 
 const router = createBrowserRouter([
   {
@@ -41,7 +42,7 @@ const router = createBrowserRouter([
       },
       {
         path: 'components',
-        element: <Navigate to="/docs/components/button" replace />,
+        element: <Navigate to={`/docs/components/${firstComponentSlug}`} replace />,
       },
       {
         path: 'components/:slug',

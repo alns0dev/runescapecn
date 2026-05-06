@@ -2,7 +2,7 @@ import { Suspense, lazy, useMemo } from "react"
 import { Github, Star } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
-import { componentRegistry } from "@/docs/registry"
+import { componentRegistry, firstComponentSlug } from "@/docs/registry"
 import { useGithubStars } from "@/hooks/use-github-stars"
 import { useHead } from "@/hooks/use-head"
 
@@ -55,7 +55,7 @@ function App() {
             </Link>
             <div className="flex items-center gap-3">
               <Link
-                to="/docs/components/button"
+                to={`/docs/components/${firstComponentSlug}`}
                 className="text-base text-rs-brown-light hover:text-rs-yellow font-[family-name:var(--font-rs-bold)] transition-none"
               >
                 Docs
@@ -165,7 +165,7 @@ function App() {
                     Latest Components
                   </h2>
                   <Link
-                    to="/docs/components/button"
+                    to={`/docs/components/${firstComponentSlug}`}
                     className="text-base text-rs-orange hover:text-rs-yellow transition-none"
                   >
                     Browse All

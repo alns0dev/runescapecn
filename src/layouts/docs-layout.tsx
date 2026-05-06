@@ -5,6 +5,7 @@ import { Github, Menu, X, Star } from "lucide-react"
 import { useGithubStars } from "@/hooks/use-github-stars"
 
 import { DocsSidebar } from "@/components/docs-sidebar"
+import { firstComponentSlug } from "@/docs/registry"
 import {
   Tooltip,
   TooltipContent,
@@ -47,7 +48,7 @@ function DocsLayout() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/docs/components/button"
+              to={`/docs/components/${firstComponentSlug}`}
               className="text-base text-rs-brown-light hover:text-rs-yellow font-[family-name:var(--font-rs-bold)] transition-none"
             >
               Docs

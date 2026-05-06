@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo } from "react"
 import { useParams, Navigate } from "react-router-dom"
 
-import { componentRegistry } from "@/docs/registry"
+import { componentRegistry, firstComponentSlug } from "@/docs/registry"
 import { CodeBlock } from "@/components/code-block"
 import { PropsTable } from "@/components/props-table"
 import { useHead } from "@/hooks/use-head"
@@ -28,7 +28,7 @@ function ComponentDocPage() {
   }, [meta])
 
   if (!meta || !Demo) {
-    return <Navigate to="/docs/components/button" replace />
+    return <Navigate to={`/docs/components/${firstComponentSlug}`} replace />
   }
 
   return (

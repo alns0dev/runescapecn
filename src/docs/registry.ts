@@ -1442,3 +1442,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
     demo: () => import("@/docs/demos/navigation-menu-demo"),
   },
 ]
+
+export const firstComponentSlug =
+  [...componentRegistry]
+    .filter((c) => !c.hidden)
+    .sort((a, b) => a.name.localeCompare(b.name))[0]?.slug ?? "button"
