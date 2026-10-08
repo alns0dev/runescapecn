@@ -15,7 +15,7 @@
     />
     <meta name="author" content="alonso" />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#2b251c" />
 
     <link rel="canonical" href="https://runescapecn.com/" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -54,6 +54,13 @@
     />
     <meta name="twitter:image" content="https://runescapecn.com/ogimage.png" />
     <meta name="twitter:image:alt" content="runescapecn - Old School RuneScape UI Components" />
+    <!-- Apply saved theme before first paint to avoid a flash -->
+    <script>
+      try {
+        var t = localStorage.getItem("rs-theme")
+        if (t) document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

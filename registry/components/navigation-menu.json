@@ -5,11 +5,11 @@
     "@radix-ui/react-navigation-menu",
     "class-variance-authority",
     "clsx",
-    "tailwind-merge",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "styles/runescape.json"
+    "styles/runescape.json",
+    "https://runescapecn.com/r/pixel-icons.json"
   ],
   "files": [
     {

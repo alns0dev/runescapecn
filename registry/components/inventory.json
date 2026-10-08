@@ -1,0 +1,17 @@
+{
+  "name": "inventory",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/inventory.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

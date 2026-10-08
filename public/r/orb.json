@@ -1,0 +1,18 @@
+{
+  "name": "orb",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://runescapecn.com/r/styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/orb.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst orbColors = {\n  hitpoints: \"#c41a1a\",\n  prayer: \"#3ad0e8\",\n  run: \"#d8b02a\",\n  special: \"#3a8ae8\",\n  poisoned: \"#2fa52f\",\n  venomed: \"#1e4d3a\",\n} as const\n\nexport interface OrbProps extends React.HTMLAttributes<HTMLDivElement> {\n  type?: keyof typeof orbColors\n  value: number\n  max?: number\n  /** Icon or glyph drawn on top of the orb fill. */\n  icon?: React.ReactNode\n}\n\n// OSRS colors the orb number by how full it is: green → yellow → red.\nfunction orbValueColor(percentage: number) {\n  if (percentage > 75) return \"text-[#00ff00]\"\n  if (percentage > 35) return \"text-[#ffff00]\"\n  return \"text-[#ff0000]\"\n}\n\nconst Orb = React.forwardRef<HTMLDivElement, OrbProps>(\n  ({ className, type = \"hitpoints\", value, max = 99, icon, ...props }, ref) => {\n    const clipId = React.useId()\n    const safeMax = max > 0 ? max : 99\n    const safeValue = Math.min(Math.max(value, 0), safeMax)\n    const percentage = (safeValue / safeMax) * 100\n    // Inner disc spans y=4..28; fill rises from the bottom.\n    const fillTop = 4 + 24 * (1 - percentage / 100)\n\n    return (\n      <div\n        ref={ref}\n        role=\"meter\"\n        aria-label={type}\n        aria-valuemin={0}\n        aria-valuemax={safeMax}\n        aria-valuenow={safeValue}\n        className={cn(\n          \"inline-flex items-center gap-0 font-[family-name:var(--font-rs-bold)]\",\n          className\n        )}\n        {...props}\n      >\n        <span\n          className={cn(\n            \"min-w-9 border-2 border-r-0 border-black bg-[#2b251c] px-1 text-right text-base leading-6 [text-shadow:_1px_1px_0_#000]\",\n            orbValueColor(percentage)\n          )}\n        >\n          {safeValue}\n        </span>\n        <span className=\"relative inline-flex h-10 w-10 items-center justify-center\">\n          <svg viewBox=\"0 0 32 32\" shapeRendering=\"crispEdges\" className=\"absolute inset-0 h-full w-full\">\n            <defs>\n              <clipPath id={clipId}>\n                <circle cx=\"16\" cy=\"16\" r=\"12\" />\n              </clipPath>\n            </defs>\n            <circle cx=\"16\" cy=\"16\" r=\"15\" fill=\"#5d5447\" stroke=\"#000\" strokeWidth=\"2\" />\n            <circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#1a1a1a\" />\n            <rect\n              x=\"0\"\n              y={fillTop}\n              width=\"32\"\n              height=\"32\"\n              fill={orbColors[type]}\n              clipPath={`url(#${clipId})`}\n            />\n            <circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"none\" stroke=\"#000\" strokeWidth=\"1\" />\n          </svg>\n          {icon && (\n            <span className=\"relative text-sm text-white [text-shadow:_1px_1px_0_#000]\">\n              {icon}\n            </span>\n          )}\n        </span>\n      </div>\n    )\n  }\n)\nOrb.displayName = \"Orb\"\n\nexport { Orb, orbColors }\n"
+    }
+  ]
+}

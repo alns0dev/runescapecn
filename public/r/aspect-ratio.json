@@ -5,7 +5,7 @@
     "@radix-ui/react-aspect-ratio"
   ],
   "registryDependencies": [
-    "styles/runescape.json"
+    "https://runescapecn.com/r/styles/runescape.json"
   ],
   "files": [
     {

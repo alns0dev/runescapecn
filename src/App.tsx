@@ -1,21 +1,15 @@
 import { Suspense, lazy, useMemo } from "react"
-import { Github, Star } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 
 import { componentRegistry, firstComponentSlug } from "@/docs/registry"
-import { useGithubStars } from "@/hooks/use-github-stars"
 import { useHead } from "@/hooks/use-head"
 
 import { Button } from "@/components/ui/button"
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  TooltipProvider,
-} from "@/components/ui/tooltip"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { SiteNavLinks } from "@/components/site-nav-links"
+import { SiteFooter } from "@/components/site-footer"
 
 function App() {
-  const stars = useGithubStars("alns0dev/runescapecn")
   const { pathname } = useLocation()
 
   const isWhyPage = pathname === "/why"
@@ -48,39 +42,12 @@ function App() {
   return (
     <TooltipProvider>
       <div className="min-h-screen bg-rs-brown-dark flex flex-col">
-        <header className="sticky top-0 z-50 border-b-2 border-black bg-rs-brown-dark/90 backdrop-blur-sm">
+        <header className="sticky top-0 z-50 border-b-2 border-black bg-rs-brown-dark">
           <div className="max-w-[1400px] mx-auto flex items-center justify-between h-14 px-4 md:px-8">
             <Link to="/" className="flex items-center gap-2">
               <img src="/logo.svg" alt="runescapecn" className="h-7" />
             </Link>
-            <div className="flex items-center gap-3">
-              <Link
-                to={`/docs/components/${firstComponentSlug}`}
-                className="text-base text-rs-brown-light hover:text-rs-yellow font-[family-name:var(--font-rs-bold)] transition-none"
-              >
-                Docs
-              </Link>
-              <Link
-                to="/why"
-                className="text-base text-rs-brown-light hover:text-rs-yellow font-[family-name:var(--font-rs-bold)] transition-none"
-              >
-                Why
-              </Link>
-              <a
-                href="https://github.com/alns0dev/runescapecn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-rs-brown-light hover:text-rs-yellow transition-none"
-              >
-                <Github className="h-5 w-5" />
-                {stars !== null && (
-                  <span className="flex items-center gap-0.5 text-base font-[family-name:var(--font-rs-bold)]">
-                    <Star className="h-3.5 w-3.5 fill-current" />
-                    {stars}
-                  </span>
-                )}
-              </a>
-            </div>
+            <SiteNavLinks />
           </div>
         </header>
 
@@ -133,8 +100,6 @@ function App() {
           ) : (
             <>
               <section className="relative flex items-center justify-center px-4 py-20 md:py-32 overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-rs-gold/8 blur-[120px] pointer-events-none" />
-                <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] rounded-full bg-rs-orange/10 blur-[100px] pointer-events-none" />
 
                 <div className="relative z-10 max-w-[750px] w-full rs-stone-bg border-2 border-black shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),6px_6px_0_rgba(0,0,0,0.4)] flex flex-col items-center text-center px-6 py-16 md:px-12 md:py-24">
                   <img src="/logo.svg" alt="runescapecn" className="h-12 md:h-16 mb-6" />
@@ -178,7 +143,8 @@ function App() {
                       key={component.slug}
                       className="rs-stone-bg border-2 border-black shadow-[inset_1px_1px_0_rgba(255,255,255,0.08),inset_-1px_-1px_0_rgba(0,0,0,0.5)] p-4 flex flex-col gap-4"
                     >
-                      <div className="border-2 border-black bg-rs-brown-dark p-4">
+                      {/* Fixed-height preview so every card lines up; tall demos are clipped (full demo is one click away) */}
+                      <div className="flex h-80 items-center justify-center overflow-hidden border-2 border-black bg-rs-brown-dark p-4">
                         <Suspense
                           fallback={
                             <p className="text-base text-rs-brown-light">
@@ -211,43 +177,53 @@ function App() {
                   ))}
                 </div>
               </section>
+
+              <section className="max-w-[1400px] mx-auto px-4 md:px-8 pb-24">
+                <div className="rs-stone-bg border-2 border-black shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),6px_6px_0_rgba(0,0,0,0.4)] p-6 md:p-10 flex flex-col md:flex-row md:items-center gap-8">
+                  {/* Mini faux-browser preview */}
+                  <div className="w-full md:w-[320px] shrink-0 border-2 border-black bg-rs-brown-dark shadow-[inset_1px_1px_0_rgba(255,255,255,0.08),inset_-1px_-1px_0_rgba(0,0,0,0.5)]">
+                    <div className="flex items-center gap-2 border-b-2 border-black bg-rs-brown-medium px-2 py-1.5">
+                      <span className="h-2.5 w-2.5 border border-black bg-rs-red" />
+                      <span className="h-2.5 w-2.5 border border-black bg-rs-yellow" />
+                      <span className="h-2.5 w-2.5 border border-black bg-rs-green" />
+                      <span className="ml-1 text-xs text-rs-brown-light truncate font-[family-name:var(--font-rs)]">
+                        gielinor-times.com
+                      </span>
+                    </div>
+                    <div className="p-3 space-y-2">
+                      <div className="text-center text-rs-gold text-lg font-[family-name:var(--font-rs-quill-caps)] normal-case">
+                        Gielinor Times
+                      </div>
+                      <div className="h-1.5 w-full bg-rs-brown-light/30" />
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <div className="h-10 border border-black bg-rs-brown-medium" />
+                        <div className="h-10 border border-black bg-rs-brown-medium" />
+                        <div className="h-10 border border-black bg-rs-brown-medium" />
+                      </div>
+                      <div className="h-1.5 w-2/3 bg-rs-brown-light/20" />
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h2 className="text-2xl md:text-3xl text-rs-gold uppercase font-[family-name:var(--font-rs-bold)]">
+                      See It In Action
+                    </h2>
+                    <p className="max-w-xl text-base md:text-lg text-rs-brown-light leading-relaxed">
+                      A complete OSRS fan-site built entirely from runescapecn
+                      components — navigation, cards, tables, tabs, forms, and
+                      more, composed into one real page.
+                    </p>
+                    <Button asChild size="lg">
+                      <Link to="/showcase">View The Showcase</Link>
+                    </Button>
+                  </div>
+                </div>
+              </section>
             </>
           )}
         </main>
 
-        <footer className="border-t-2 border-black bg-rs-brown-dark/80">
-          <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row md:items-center justify-center md:justify-start gap-1 md:gap-3 py-3 px-4 md:px-8">
-            <p className="text-base text-rs-brown-light flex items-center gap-2">
-              <span>
-                Built by{" "}
-                <a
-                  href="https://x.com/alns0_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-rs-orange hover:text-rs-yellow underline underline-offset-4"
-                >
-                  alns0
-                </a>
-              </span>
-              <span className="text-rs-brown-light/70">|</span>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="cursor-help text-rs-green">
-                    Level 99 Development
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side="top">
-                  <p>13,034,431 xp</p>
-                </TooltipContent>
-              </Tooltip>
-            </p>
-            <p className="text-sm text-rs-brown-light/90">
-              Disclaimer: runescapecn is not affiliated with Jagex or
-              RuneScape. This is a developer tribute project inspired by
-              the game.
-            </p>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </TooltipProvider>
   )

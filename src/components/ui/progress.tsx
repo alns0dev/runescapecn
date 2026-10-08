@@ -64,7 +64,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
         aria-valuemax={safeMax}
         aria-valuenow={safeValue}
         className={cn(
-          "relative h-8 w-full overflow-hidden rs-border-inset bg-[hsl(var(--input))] font-[family-name:var(--font-rs-bold)]",
+          "relative h-8 w-full overflow-hidden rs-border-inset bg-[var(--input)] font-[family-name:var(--font-rs-bold)]",
           className
         )}
         {...props}

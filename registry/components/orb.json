@@ -1,0 +1,17 @@
+{
+  "name": "orb",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/orb.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

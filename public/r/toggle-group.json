@@ -7,8 +7,8 @@
     "tailwind-merge"
   ],
   "registryDependencies": [
-    "styles/runescape.json",
-    "toggle"
+    "https://runescapecn.com/r/styles/runescape.json",
+    "https://runescapecn.com/r/toggle.json"
   ],
   "files": [
     {

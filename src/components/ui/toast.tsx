@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "lucide-react"
+import { X } from "@/components/ui/pixel-icons"
 
 import { cn } from "@/lib/utils"
 
@@ -23,7 +23,7 @@ const ToastViewport = React.forwardRef<
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName
 
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center justify-between overflow-hidden rs-stone-bg border-2 border-black p-4 shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),4px_4px_0_rgba(0,0,0,0.5)] font-[family-name:var(--font-rs)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-80 data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]",
+  "group pointer-events-auto relative flex w-full items-center justify-between overflow-hidden rs-stone-bg border-2 border-black p-4 shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),4px_4px_0_rgba(0,0,0,0.5)] font-[family-name:var(--font-rs)] data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)]",
   {
     variants: {
       variant: {
@@ -58,7 +58,7 @@ const ToastAction = React.forwardRef<
   <ToastPrimitives.Action
     ref={ref}
     className={cn(
-      "inline-flex h-8 shrink-0 items-center justify-center border-2 border-black bg-rs-brown-medium px-3 text-sm uppercase text-rs-orange shadow-[inset_1px_1px_0_rgba(255,255,255,0.1),inset_-1px_-1px_0_rgba(0,0,0,0.5)] hover:text-rs-yellow focus:outline-none focus:ring-2 focus:ring-rs-orange disabled:pointer-events-none disabled:opacity-50 cursor-pointer font-[family-name:var(--font-rs-bold)]",
+      "inline-flex h-8 shrink-0 items-center justify-center border-2 border-black bg-rs-brown-medium px-3 text-sm uppercase text-rs-orange shadow-[inset_1px_1px_0_rgba(255,255,255,0.1),inset_-1px_-1px_0_rgba(0,0,0,0.5)] hover:text-rs-yellow focus:outline-none disabled:pointer-events-none disabled:grayscale disabled:brightness-75 cursor-pointer font-[family-name:var(--font-rs-bold)]",
       className
     )}
     {...props}
@@ -73,7 +73,7 @@ const ToastClose = React.forwardRef<
   <ToastPrimitives.Close
     ref={ref}
     className={cn(
-      "absolute right-2 top-2 border-2 border-black bg-rs-red p-0.5 text-white shadow-[inset_1px_1px_0_rgba(255,255,255,0.2),inset_-1px_-1px_0_rgba(0,0,0,0.5)] hover:bg-[#CC0000] cursor-pointer opacity-0 transition-none group-hover:opacity-100",
+      "absolute right-2 top-2 border-2 border-black bg-[#5a1a0a] p-0.5 text-[#FF981F] shadow-[inset_1px_1px_0_rgba(255,255,255,0.3),inset_-1px_-1px_0_rgba(0,0,0,0.5)] hover:bg-[#7a2410] hover:text-[#ffff00] cursor-pointer opacity-0 transition-none group-hover:opacity-100",
       className
     )}
     toast-close=""

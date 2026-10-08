@@ -1,0 +1,17 @@
+{
+  "name": "xp-drop",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/xp-drop.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as MenubarPrimitive from "@radix-ui/react-menubar"
-import { Check, ChevronRight, Circle } from "lucide-react"
+import { Check, ChevronRight, Dot } from "@/components/ui/pixel-icons"
 
 import { cn } from "@/lib/utils"
 
@@ -53,14 +53,14 @@ const MenubarSubTrigger = React.forwardRef<
   <MenubarPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "flex cursor-pointer select-none items-center px-2 py-1.5 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[state=open]:bg-rs-brown-dark data-[state=open]:text-rs-yellow",
+      "flex cursor-pointer select-none items-center px-2 py-1.5 text-base text-white font-[family-name:var(--font-rs)] outline-none hover:text-[#ffff00] focus:text-[#ffff00] data-[state=open]:text-[#ffff00]",
       inset && "pl-8",
       className
     )}
     {...props}
   >
     {children}
-    <ChevronRight className="ml-auto h-4 w-4 text-rs-gold" />
+    <ChevronRight className="ml-auto h-4 w-4 text-white" />
   </MenubarPrimitive.SubTrigger>
 ))
 MenubarSubTrigger.displayName = MenubarPrimitive.SubTrigger.displayName
@@ -72,7 +72,7 @@ const MenubarSubContent = React.forwardRef<
   <MenubarPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-50 min-w-[8rem] overflow-hidden rs-stone-bg border-2 border-black shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),4px_4px_0_rgba(0,0,0,0.5)] p-1 font-[family-name:var(--font-rs)]",
+      "z-50 min-w-[8rem] overflow-hidden bg-black border-2 border-[#5d5447] outline outline-1 outline-black shadow-[4px_4px_0_rgba(0,0,0,0.5)] p-0.5 font-[family-name:var(--font-rs)]",
       className
     )}
     {...props}
@@ -95,7 +95,7 @@ const MenubarContent = React.forwardRef<
         alignOffset={alignOffset}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[12rem] overflow-hidden rs-stone-bg border-2 border-black shadow-[inset_-1px_-1px_0_rgba(0,0,0,0.5),inset_1px_1px_0_rgba(255,255,255,0.08),4px_4px_0_rgba(0,0,0,0.5)] p-1 font-[family-name:var(--font-rs)]",
+          "z-50 min-w-[12rem] overflow-hidden bg-black border-2 border-[#5d5447] outline outline-1 outline-black shadow-[4px_4px_0_rgba(0,0,0,0.5)] p-0.5 font-[family-name:var(--font-rs)]",
           className
         )}
         {...props}
@@ -114,7 +114,7 @@ const MenubarItem = React.forwardRef<
   <MenubarPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center px-2 py-1.5 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-pointer select-none items-center px-2 py-1.5 text-base text-white font-[family-name:var(--font-rs)] outline-none hover:text-[#ffff00] focus:text-[#ffff00] data-[disabled]:pointer-events-none data-[disabled]:text-[#7a7a7a]",
       inset && "pl-8",
       className
     )}
@@ -130,7 +130,7 @@ const MenubarCheckboxItem = React.forwardRef<
   <MenubarPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center py-1.5 pl-8 pr-2 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-pointer select-none items-center py-1.5 pl-8 pr-2 text-base text-white font-[family-name:var(--font-rs)] outline-none hover:text-[#ffff00] focus:text-[#ffff00] data-[disabled]:pointer-events-none data-[disabled]:text-[#7a7a7a]",
       className
     )}
     checked={checked}
@@ -153,14 +153,14 @@ const MenubarRadioItem = React.forwardRef<
   <MenubarPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center py-1.5 pl-8 pr-2 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-pointer select-none items-center py-1.5 pl-8 pr-2 text-base text-white font-[family-name:var(--font-rs)] outline-none hover:text-[#ffff00] focus:text-[#ffff00] data-[disabled]:pointer-events-none data-[disabled]:text-[#7a7a7a]",
       className
     )}
     {...props}
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <MenubarPrimitive.ItemIndicator>
-        <Circle className="h-2 w-2 fill-rs-green text-rs-green" />
+        <Dot className="h-3.5 w-3.5 text-rs-green" />
       </MenubarPrimitive.ItemIndicator>
     </span>
     {children}
@@ -177,7 +177,7 @@ const MenubarLabel = React.forwardRef<
   <MenubarPrimitive.Label
     ref={ref}
     className={cn(
-      "px-2 py-1.5 text-sm font-bold uppercase text-rs-gold",
+      "px-2 py-1 text-base text-[#5d5447] font-[family-name:var(--font-rs-bold)]",
       inset && "pl-8",
       className
     )}
@@ -192,7 +192,7 @@ const MenubarSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenubarPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-black", className)}
+    className={cn("-mx-0.5 my-0.5 h-0.5 bg-[#5d5447]", className)}
     {...props}
   />
 ))
@@ -204,7 +204,7 @@ const MenubarShortcut = ({
 }: React.HTMLAttributes<HTMLSpanElement>) => (
   <span
     className={cn(
-      "ml-auto text-xs tracking-widest text-rs-brown-light",
+      "ml-auto text-xs tracking-widest text-[#9a8d72]",
       className
     )}
     {...props}

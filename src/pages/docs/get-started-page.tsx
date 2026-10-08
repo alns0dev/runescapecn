@@ -441,14 +441,36 @@ function GetStartedPage() {
         </h2>
         <div className="space-y-3">
           <p className="text-base text-rs-brown-light leading-relaxed">
-            Install the base RuneScape style first so theme tokens, colors, and
-            shared utilities are added. Then install any component from the
-            hosted registry endpoint.
+            <span className="text-rs-orange">1.</span> Set up shadcn on the{" "}
+            <span className="text-rs-cyan">Radix</span> base (components use
+            Radix primitives), then install the RuneScape style — it adds the
+            color tokens, bevel and stone utilities, and font variables.
           </p>
           <pre className="overflow-x-auto border-2 border-black bg-rs-brown-dark p-3 text-rs-orange text-sm font-mono">
             <code>
-              {`pnpm dlx shadcn@latest add https://runescapecn.com/r/styles/runescape.json
-pnpm dlx shadcn@latest add https://runescapecn.com/r/badge.json`}
+              {`pnpm dlx shadcn@latest init -b radix
+pnpm dlx shadcn@latest add https://runescapecn.com/r/styles/runescape.json`}
+            </code>
+          </pre>
+          <p className="text-base text-rs-brown-light leading-relaxed">
+            <span className="text-rs-orange">2.</span> Load the OSRS fonts. Put
+            this on the <span className="text-rs-cyan">first line</span> of your
+            global CSS file, above <code className="text-rs-yellow">@import "tailwindcss"</code>:
+          </p>
+          <pre className="overflow-x-auto border-2 border-black bg-rs-brown-dark p-3 text-rs-orange text-sm font-mono">
+            <code>{`@import url("https://runescapecn.com/r/fonts.css");`}</code>
+          </pre>
+          <p className="text-base text-rs-brown-light leading-relaxed">
+            <span className="text-rs-orange">3.</span> Optionally pick a{" "}
+            <a href="/docs/themes" className="text-rs-orange underline underline-offset-4 hover:text-rs-yellow transition-none">
+              theme
+            </a>{" "}
+            (run it as its own command, after the style), then add components.
+          </p>
+          <pre className="overflow-x-auto border-2 border-black bg-rs-brown-dark p-3 text-rs-orange text-sm font-mono">
+            <code>
+              {`pnpm dlx shadcn@latest add https://runescapecn.com/r/themes/parchment.json
+pnpm dlx shadcn@latest add https://runescapecn.com/r/button.json https://runescapecn.com/r/inventory.json`}
             </code>
           </pre>
         </div>

@@ -46,49 +46,129 @@
     }
   },
   "cssVars": {
+    "theme": {
+      "color-rs-gold": "var(--rs-gold)",
+      "color-rs-orange": "var(--rs-orange)",
+      "color-rs-brown-dark": "var(--rs-brown-dark)",
+      "color-rs-brown-medium": "var(--rs-brown-medium)",
+      "color-rs-brown-light": "var(--rs-brown-light)",
+      "color-rs-green": "var(--rs-green)",
+      "color-rs-red": "var(--rs-red)",
+      "color-rs-yellow": "var(--rs-yellow)",
+      "color-rs-cyan": "var(--rs-cyan)",
+      "font-rs": "'RuneScape Plain 12', 'RuneScape Plain 11', monospace",
+      "font-rs-bold": "'RuneScape Bold 12', 'RuneScape Plain 12', monospace",
+      "font-rs-quill": "'RuneScape Quill', 'RuneScape Quill 8', serif",
+      "font-rs-quill-caps": "'RuneScape Quill Caps', serif"
+    },
     "light": {
-      "background": "0 0% 10%",
-      "foreground": "0 0% 100%",
-      "card": "0 0% 12%",
-      "card-foreground": "30 100% 56%",
-      "popover": "0 0% 10%",
-      "popover-foreground": "30 100% 56%",
-      "primary": "45 65% 58%",
-      "primary-foreground": "0 0% 0%",
-      "secondary": "0 0% 16%",
-      "secondary-foreground": "0 0% 100%",
-      "muted": "0 0% 16%",
-      "muted-foreground": "0 0% 55%",
-      "accent": "45 65% 58%",
-      "accent-foreground": "0 0% 0%",
-      "destructive": "0 100% 50%",
-      "destructive-foreground": "0 0% 100%",
-      "border": "0 0% 0%",
-      "input": "0 0% 18%",
-      "ring": "30 100% 56%",
+      "rs-gold": "#C9A961",
+      "rs-orange": "#FF981F",
+      "rs-brown-dark": "#2b251c",
+      "rs-brown-medium": "#3e3529",
+      "rs-brown-light": "#9a8d72",
+      "rs-green": "#00FF00",
+      "rs-red": "#FF0000",
+      "rs-yellow": "#FFFF00",
+      "rs-cyan": "#00FFFF",
+      "background": "hsl(37 21% 14%)",
+      "foreground": "hsl(0 0% 100%)",
+      "card": "hsl(34 21% 20%)",
+      "card-foreground": "hsl(30 100% 56%)",
+      "popover": "hsl(34 21% 20%)",
+      "popover-foreground": "hsl(30 100% 56%)",
+      "primary": "hsl(42 47% 58%)",
+      "primary-foreground": "hsl(0 0% 0%)",
+      "secondary": "hsl(34 21% 24%)",
+      "secondary-foreground": "hsl(0 0% 100%)",
+      "muted": "hsl(34 21% 24%)",
+      "muted-foreground": "hsl(40 15% 52%)",
+      "accent": "hsl(42 47% 58%)",
+      "accent-foreground": "hsl(0 0% 0%)",
+      "destructive": "hsl(0 100% 50%)",
+      "destructive-foreground": "hsl(0 0% 100%)",
+      "border": "hsl(0 0% 0%)",
+      "input": "hsl(36 22% 12%)",
+      "ring": "hsl(60 100% 50%)",
       "radius": "0px"
     },
     "dark": {
-      "background": "0 0% 10%",
-      "foreground": "0 0% 100%",
-      "card": "0 0% 12%",
-      "card-foreground": "30 100% 56%",
-      "popover": "0 0% 10%",
-      "popover-foreground": "30 100% 56%",
-      "primary": "45 65% 58%",
-      "primary-foreground": "0 0% 0%",
-      "secondary": "0 0% 16%",
-      "secondary-foreground": "0 0% 100%",
-      "muted": "0 0% 16%",
-      "muted-foreground": "0 0% 55%",
-      "accent": "45 65% 58%",
-      "accent-foreground": "0 0% 0%",
-      "destructive": "0 100% 50%",
-      "destructive-foreground": "0 0% 100%",
-      "border": "0 0% 0%",
-      "input": "0 0% 18%",
-      "ring": "30 100% 56%",
+      "rs-gold": "#C9A961",
+      "rs-orange": "#FF981F",
+      "rs-brown-dark": "#2b251c",
+      "rs-brown-medium": "#3e3529",
+      "rs-brown-light": "#9a8d72",
+      "rs-green": "#00FF00",
+      "rs-red": "#FF0000",
+      "rs-yellow": "#FFFF00",
+      "rs-cyan": "#00FFFF",
+      "background": "hsl(37 21% 14%)",
+      "foreground": "hsl(0 0% 100%)",
+      "card": "hsl(34 21% 20%)",
+      "card-foreground": "hsl(30 100% 56%)",
+      "popover": "hsl(34 21% 20%)",
+      "popover-foreground": "hsl(30 100% 56%)",
+      "primary": "hsl(42 47% 58%)",
+      "primary-foreground": "hsl(0 0% 0%)",
+      "secondary": "hsl(34 21% 24%)",
+      "secondary-foreground": "hsl(0 0% 100%)",
+      "muted": "hsl(34 21% 24%)",
+      "muted-foreground": "hsl(40 15% 52%)",
+      "accent": "hsl(42 47% 58%)",
+      "accent-foreground": "hsl(0 0% 0%)",
+      "destructive": "hsl(0 100% 50%)",
+      "destructive-foreground": "hsl(0 0% 100%)",
+      "border": "hsl(0 0% 0%)",
+      "input": "hsl(36 22% 12%)",
+      "ring": "hsl(60 100% 50%)",
       "radius": "0px"
     }
-  }
+  },
+  "css": {
+    "@layer components": {
+      ".rs-border": {
+        "border": "2px solid black",
+        "box-shadow": "inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 2px 2px 0 rgba(255, 255, 255, 0.04), inset -2px -2px 0 rgba(0, 0, 0, 0.25)"
+      },
+      ".rs-border-inset": {
+        "border": "2px solid black",
+        "box-shadow": "inset 1px 1px 0 rgba(0, 0, 0, 0.7), inset -1px -1px 0 rgba(255, 255, 255, 0.05)"
+      },
+      ".rs-border-raised": {
+        "border": "2px solid black",
+        "box-shadow": "inset 1px 1px 0 rgba(255, 255, 255, 0.3), inset -1px -1px 0 rgba(0, 0, 0, 0.7), inset 2px 2px 0 rgba(255, 255, 255, 0.1), inset -2px -2px 0 rgba(0, 0, 0, 0.35)"
+      },
+      ".rs-stone-bg": {
+        "background-color": "var(--card)",
+        "background-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)'/%3E%3C/svg%3E\"), linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px)",
+        "background-size": "64px 64px, 32px 16px, 32px 32px"
+      },
+      ".rs-scroll": {
+        "background-color": "#C9BA96",
+        "color": "#000000",
+        "background-image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        "border": "2px solid #000",
+        "box-shadow": "inset 1px 1px 0 rgba(255, 255, 255, 0.35), inset -1px -1px 0 rgba(0, 0, 0, 0.4)"
+      }
+    },
+    "@keyframes rs-shimmer": {
+      "0%": {
+        "background-position": "-200% 0"
+      },
+      "100%": {
+        "background-position": "200% 0"
+      }
+    },
+    "@keyframes rs-xp-drop": {
+      "from": {
+        "transform": "translateY(0)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "translateY(-48px)",
+        "opacity": "0"
+      }
+    }
+  },
+  "docs": "RuneScape style installed. Add the OSRS fonts as the FIRST line of your global CSS file (above @import \"tailwindcss\"):\n\n  @import url(\"https://runescapecn.com/r/fonts.css\");"
 }

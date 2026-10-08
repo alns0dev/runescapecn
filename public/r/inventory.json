@@ -1,0 +1,18 @@
+{
+  "name": "inventory",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://runescapecn.com/r/styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/inventory.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * OSRS stack text: yellow below 100K, white \"K\" below 10M, green \"M\" from 10M.\n */\nfunction formatStack(quantity: number) {\n  if (quantity < 100_000) return { text: String(quantity), color: \"text-[#ffff00]\" }\n  if (quantity < 10_000_000)\n    return { text: `${Math.floor(quantity / 1_000)}K`, color: \"text-white\" }\n  return { text: `${Math.floor(quantity / 1_000_000)}M`, color: \"text-[#00ff80]\" }\n}\n\nconst Inventory = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(\n  ({ className, ...props }, ref) => (\n    <div\n      ref={ref}\n      role=\"grid\"\n      className={cn(\n        \"grid w-fit grid-cols-4 gap-0.5 rs-stone-bg rs-border p-1.5\",\n        className\n      )}\n      {...props}\n    />\n  )\n)\nInventory.displayName = \"Inventory\"\n\nexport interface InventorySlotProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Stack size; hidden when 1 or less (single items show no number in OSRS). */\n  quantity?: number\n  selected?: boolean\n}\n\nconst InventorySlot = React.forwardRef<HTMLButtonElement, InventorySlotProps>(\n  ({ className, quantity, selected, children, ...props }, ref) => {\n    const stack = quantity !== undefined && quantity > 1 ? formatStack(quantity) : null\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        role=\"gridcell\"\n        aria-selected={selected}\n        className={cn(\n          \"relative flex h-9 w-10 items-center justify-center bg-black/20 text-xl transition-none cursor-pointer hover:bg-black/30 aria-selected:outline aria-selected:outline-1 aria-selected:outline-white\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n        {stack && (\n          <span\n            className={cn(\n              \"pointer-events-none absolute left-0.5 top-0 text-sm leading-none font-[family-name:var(--font-rs)] [text-shadow:_1px_1px_0_#000]\",\n              stack.color\n            )}\n          >\n            {stack.text}\n          </span>\n        )}\n      </button>\n    )\n  }\n)\nInventorySlot.displayName = \"InventorySlot\"\n\nexport { Inventory, InventorySlot, formatStack }\n"
+    }
+  ]
+}

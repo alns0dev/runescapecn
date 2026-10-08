@@ -1,0 +1,15 @@
+{
+  "name": "pixel-icons",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/pixel-icons.tsx",
+      "type": "registry:ui"
+    }
+  ]
+}

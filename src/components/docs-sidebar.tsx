@@ -45,6 +45,15 @@ function DocsSidebar({ onNavigate }: DocsSidebarProps) {
         </li>
         <li>
           <NavLink
+            to="/docs/themes"
+            onClick={handleNavigate}
+            className={({ isActive }) => linkClass(isActive)}
+          >
+            Themes
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
             to="/docs/fonts"
             onClick={handleNavigate}
             className={({ isActive }) => linkClass(isActive)}

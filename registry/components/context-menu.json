@@ -4,11 +4,11 @@
   "dependencies": [
     "@radix-ui/react-context-menu",
     "clsx",
-    "tailwind-merge",
-    "lucide-react"
+    "tailwind-merge"
   ],
   "registryDependencies": [
-    "styles/runescape.json"
+    "styles/runescape.json",
+    "https://runescapecn.com/r/pixel-icons.json"
   ],
   "files": [
     {

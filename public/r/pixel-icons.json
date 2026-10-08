@@ -1,0 +1,16 @@
+{
+  "name": "pixel-icons",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/pixel-icons.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype PixelIconProps = React.SVGProps<SVGSVGElement>\n\n// Each sprite is a 7x7 grid; \"#\" = filled pixel. Rendered with crispEdges so it stays pixel-sharp at any size.\nfunction createPixelIcon(name: string, rows: string[]) {\n  const d = rows\n    .flatMap((row, y) =>\n      [...row].map((cell, x) => (cell === \"#\" ? `M${x} ${y}h1v1h-1z` : \"\"))\n    )\n    .join(\"\")\n\n  const Icon = React.forwardRef<SVGSVGElement, PixelIconProps>(\n    ({ className, ...props }, ref) => (\n      <svg\n        ref={ref}\n        viewBox=\"0 0 7 7\"\n        fill=\"currentColor\"\n        shapeRendering=\"crispEdges\"\n        aria-hidden=\"true\"\n        className={cn(\"h-4 w-4\", className)}\n        {...props}\n      >\n        <path d={d} />\n      </svg>\n    )\n  )\n  Icon.displayName = name\n  return Icon\n}\n\nconst ChevronDown = createPixelIcon(\"ChevronDown\", [\n  \".......\",\n  \".......\",\n  \"#######\",\n  \".#####.\",\n  \"..###..\",\n  \"...#...\",\n  \".......\",\n])\n\nconst ChevronUp = createPixelIcon(\"ChevronUp\", [\n  \".......\",\n  \"...#...\",\n  \"..###..\",\n  \".#####.\",\n  \"#######\",\n  \".......\",\n  \".......\",\n])\n\nconst ChevronRight = createPixelIcon(\"ChevronRight\", [\n  \"..#....\",\n  \"..##...\",\n  \"..###..\",\n  \"..####.\",\n  \"..###..\",\n  \"..##...\",\n  \"..#....\",\n])\n\nconst ChevronLeft = createPixelIcon(\"ChevronLeft\", [\n  \"....#..\",\n  \"...##..\",\n  \"..###..\",\n  \".####..\",\n  \"..###..\",\n  \"...##..\",\n  \"....#..\",\n])\n\nconst X = createPixelIcon(\"X\", [\n  \"##...##\",\n  \"###.###\",\n  \".#####.\",\n  \"..###..\",\n  \".#####.\",\n  \"###.###\",\n  \"##...##\",\n])\n\nconst Check = createPixelIcon(\"Check\", [\n  \"......#\",\n  \".....##\",\n  \"#...##.\",\n  \"##.##..\",\n  \".###...\",\n  \"..#....\",\n  \".......\",\n])\n\nconst Dot = createPixelIcon(\"Dot\", [\n  \".......\",\n  \".......\",\n  \"..###..\",\n  \"..###..\",\n  \"..###..\",\n  \".......\",\n  \".......\",\n])\n\nconst MoreHorizontal = createPixelIcon(\"MoreHorizontal\", [\n  \".......\",\n  \".......\",\n  \".......\",\n  \"#..#..#\",\n  \".......\",\n  \".......\",\n  \".......\",\n])\n\nexport {\n  ChevronDown,\n  ChevronUp,\n  ChevronRight,\n  ChevronLeft,\n  X,\n  Check,\n  Dot,\n  MoreHorizontal,\n}\n"
+    }
+  ]
+}

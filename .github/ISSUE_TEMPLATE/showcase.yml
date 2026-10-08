@@ -1,0 +1,47 @@
+name: Showcase submission
+description: Submit a site built with runescapecn to the showcase.
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building with runescapecn! Approved sites are added to https://runescapecn.com/showcase.
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One sentence shown on the showcase card.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / handle
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag in a 1200×630 screenshot (optional).
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: The site is public and uses runescapecn components.
+          required: true

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 uppercase font-bold border-2 border-black transition-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 font-[family-name:var(--font-rs-bold)] cursor-pointer",
+  "inline-flex items-center justify-center gap-2 uppercase font-bold border-2 border-black transition-none disabled:pointer-events-none disabled:grayscale disabled:brightness-75 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 font-[family-name:var(--font-rs-bold)] cursor-pointer",
   {
     variants: {
       variant: {
@@ -14,7 +14,7 @@ const buttonVariants = cva(
         classic:
           "bg-rs-brown-medium text-rs-orange [text-shadow:_1px_1px_0_rgba(0,0,0,0.9)] shadow-[inset_1px_1px_0_rgba(255,255,255,0.12),inset_-1px_-1px_0_rgba(0,0,0,0.65)] hover:text-rs-yellow active:shadow-[inset_-1px_-1px_0_rgba(255,255,255,0.1),inset_1px_1px_0_rgba(0,0,0,0.7)] bg-[linear-gradient(135deg,rgba(185,185,185,0.9)_0_10px,transparent_10px),linear-gradient(225deg,rgba(185,185,185,0.9)_0_10px,transparent_10px),linear-gradient(315deg,rgba(185,185,185,0.9)_0_10px,transparent_10px),linear-gradient(45deg,rgba(185,185,185,0.9)_0_10px,transparent_10px)] bg-[position:left_top,right_top,right_bottom,left_bottom] bg-[size:12px_12px] bg-no-repeat",
         stone:
-          "rs-stone-bg text-rs-orange [text-shadow:_1px_1px_0_rgba(0,0,0,0.9)] shadow-[inset_1px_1px_0_rgba(255,255,255,0.1),inset_-1px_-1px_0_rgba(0,0,0,0.7)] hover:text-rs-yellow active:shadow-[inset_-1px_-1px_0_rgba(255,255,255,0.08),inset_1px_1px_0_rgba(0,0,0,0.75)] [clip-path:polygon(10px_0,calc(100%-10px)_0,100%_10px,100%_calc(100%-10px),calc(100%-10px)_100%,10px_100%,0_calc(100%-10px),0_10px)]",
+          "rs-stone-bg text-rs-orange [text-shadow:_1px_1px_0_rgba(0,0,0,0.9)] shadow-[inset_1px_1px_0_rgba(255,255,255,0.1),inset_-1px_-1px_0_rgba(0,0,0,0.7)] hover:text-rs-yellow active:shadow-[inset_-1px_-1px_0_rgba(255,255,255,0.08),inset_1px_1px_0_rgba(0,0,0,0.75)] [clip-path:polygon(2px_0,calc(100%-2px)_0,100%_2px,100%_calc(100%-2px),calc(100%-2px)_100%,2px_100%,0_calc(100%-2px),0_2px)]",
         destructive:
           "bg-rs-red text-white [text-shadow:_1px_1px_0_rgba(0,0,0,0.85)] shadow-[inset_1px_1px_0_rgba(255,255,255,0.22),inset_-1px_-1px_0_rgba(0,0,0,0.65)] hover:bg-[#e61f1f] hover:text-rs-yellow active:shadow-[inset_-1px_-1px_0_rgba(255,255,255,0.1),inset_1px_1px_0_rgba(0,0,0,0.75)] bg-[linear-gradient(135deg,rgba(255,255,255,0.26)_0_9px,transparent_9px),linear-gradient(225deg,rgba(255,255,255,0.26)_0_9px,transparent_9px),linear-gradient(315deg,rgba(0,0,0,0.3)_0_9px,transparent_9px),linear-gradient(45deg,rgba(0,0,0,0.3)_0_9px,transparent_9px)] bg-[position:left_top,right_top,right_bottom,left_bottom] bg-[size:11px_11px] bg-no-repeat",
         success:

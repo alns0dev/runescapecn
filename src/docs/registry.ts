@@ -1441,6 +1441,117 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
     variants: [],
     demo: () => import("@/docs/demos/navigation-menu-demo"),
   },
+  {
+    slug: "orb",
+    name: "Orb",
+    createdAt: "2026-10-07",
+    description:
+      "Minimap status orbs for Hitpoints, Prayer, Run energy and Special attack. The number turns from green to yellow to red as the orb drains, and the fill rises from the bottom.",
+    importCode: `import { Orb } from "@/components/ui/orb"`,
+    usageCode: `<Orb type="hitpoints" value={74} icon="♥" />
+<Orb type="prayer" value={43} icon="✦" />
+<Orb type="run" value={100} max={100} icon="»" />
+<Orb type="special" value={25} max={100} />`,
+    props: [
+      {
+        name: "type",
+        type: '"hitpoints" | "prayer" | "run" | "special" | "poisoned" | "venomed"',
+        default: '"hitpoints"',
+        description: "Which orb to draw; sets the fill color.",
+      },
+      { name: "value", type: "number", description: "Current value." },
+      { name: "max", type: "number", default: "99", description: "Maximum value." },
+      { name: "icon", type: "ReactNode", description: "Glyph drawn on top of the orb." },
+    ],
+    variants: [
+      {
+        name: "type",
+        values: ["hitpoints", "prayer", "run", "special", "poisoned", "venomed"],
+      },
+    ],
+    demo: () => import("@/docs/demos/orb-demo"),
+  },
+  {
+    slug: "inventory",
+    name: "Inventory",
+    createdAt: "2026-10-07",
+    description:
+      "The 4×7 backpack grid. InventorySlot shows OSRS stack text: yellow below 100K, white K below 10M, and green M from 10M.",
+    importCode: `import { Inventory, InventorySlot } from "@/components/ui/inventory"`,
+    usageCode: `<Inventory>
+  <InventorySlot quantity={2147000000}>🪙</InventorySlot>
+  <InventorySlot>🐟</InventorySlot>
+  <InventorySlot quantity={250000}>🌊</InventorySlot>
+</Inventory>`,
+    props: [
+      {
+        name: "quantity",
+        type: "number",
+        description: "Stack size shown top-left. Hidden when 1 or less.",
+      },
+      {
+        name: "selected",
+        type: "boolean",
+        default: "false",
+        description: "Draws the white selection outline (used item).",
+      },
+    ],
+    variants: [],
+    demo: () => import("@/docs/demos/inventory-demo"),
+  },
+  {
+    slug: "chatbox",
+    name: "Chatbox",
+    createdAt: "2026-10-07",
+    description:
+      "The parchment chatbox with colored channel lines, a typing line with the blue asterisk prompt, and the filter tabs underneath.",
+    importCode: `import {
+  Chatbox, ChatboxMessages, ChatboxLine,
+  ChatboxInput, ChatboxTabs, ChatboxTab
+} from "@/components/ui/chatbox"`,
+    usageCode: `<Chatbox>
+  <ChatboxMessages>
+    <ChatboxLine>Welcome to Old School RuneScape.</ChatboxLine>
+    <ChatboxLine channel="public" name="B0aty">gz!</ChatboxLine>
+    <ChatboxLine channel="private" name="Zezima">buying gf</ChatboxLine>
+  </ChatboxMessages>
+  <ChatboxInput name="Player" />
+  <ChatboxTabs>
+    <ChatboxTab active>All</ChatboxTab>
+    <ChatboxTab status="On">Public</ChatboxTab>
+  </ChatboxTabs>
+</Chatbox>`,
+    props: [
+      {
+        name: "channel",
+        type: '"game" | "public" | "private" | "clan" | "trade"',
+        default: '"game"',
+        description: "ChatboxLine: message color by chat channel.",
+      },
+      { name: "name", type: "string", description: "ChatboxLine / ChatboxInput: speaker name." },
+      { name: "active", type: "boolean", description: "ChatboxTab: pressed state." },
+      { name: "status", type: "string", description: "ChatboxTab: green filter label (On, Friends, Off)." },
+    ],
+    variants: [
+      { name: "channel", values: ["game", "public", "private", "clan", "trade"] },
+    ],
+    demo: () => import("@/docs/demos/chatbox-demo"),
+  },
+  {
+    slug: "xp-drop",
+    name: "XP Drop",
+    createdAt: "2026-10-07",
+    description:
+      "A floating experience drop that rises and fades in stepped frames. Render it with a fresh key to fire another drop.",
+    importCode: `import { XpDrop } from "@/components/ui/xp-drop"`,
+    usageCode: `<XpDrop key={dropId} amount={175} icon="🪓" />`,
+    props: [
+      { name: "amount", type: "number", description: "XP gained." },
+      { name: "icon", type: "ReactNode", description: "Skill icon shown before the number." },
+    ],
+    variants: [],
+    demo: () => import("@/docs/demos/xp-drop-demo"),
+  },
 ]
 
 export const firstComponentSlug =

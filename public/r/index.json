@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-06T21:31:04.569Z",
+  "generatedAt": "2026-10-08T05:57:44.633Z",
   "source": "registry/components",
   "components": [
     {
@@ -39,6 +39,10 @@
       "path": "/r/card.json"
     },
     {
+      "name": "chatbox",
+      "path": "/r/chatbox.json"
+    },
+    {
       "name": "checkbox",
       "path": "/r/checkbox.json"
     },
@@ -67,6 +71,10 @@
       "path": "/r/input.json"
     },
     {
+      "name": "inventory",
+      "path": "/r/inventory.json"
+    },
+    {
       "name": "label",
       "path": "/r/label.json"
     },
@@ -79,8 +87,16 @@
       "path": "/r/navigation-menu.json"
     },
     {
+      "name": "orb",
+      "path": "/r/orb.json"
+    },
+    {
       "name": "pagination",
       "path": "/r/pagination.json"
+    },
+    {
+      "name": "pixel-icons",
+      "path": "/r/pixel-icons.json"
     },
     {
       "name": "popover",
@@ -149,12 +165,30 @@
     {
       "name": "tooltip",
       "path": "/r/tooltip.json"
+    },
+    {
+      "name": "xp-drop",
+      "path": "/r/xp-drop.json"
     }
   ],
   "styles": [
     {
       "name": "runescape",
       "path": "/r/styles/runescape.json"
+    }
+  ],
+  "themes": [
+    {
+      "name": "theme-classic",
+      "path": "/r/themes/classic.json"
+    },
+    {
+      "name": "theme-modern",
+      "path": "/r/themes/modern.json"
+    },
+    {
+      "name": "theme-parchment",
+      "path": "/r/themes/parchment.json"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
+import { Check, ChevronDown, ChevronUp } from "@/components/ui/pixel-icons"
 
 import { cn } from "@/lib/utils"
 
@@ -17,7 +17,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between border-2 border-black bg-rs-brown-dark px-3 py-2 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] shadow-[inset_1px_1px_0_rgba(0,0,0,0.7),inset_-1px_-1px_0_rgba(255,255,255,0.05)] placeholder:text-rs-brown-light focus:outline-none focus:ring-2 focus:ring-rs-orange disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 cursor-pointer",
+      "flex h-10 w-full items-center justify-between border-2 border-black bg-rs-brown-dark px-3 py-2 text-base text-rs-orange uppercase font-[family-name:var(--font-rs)] shadow-[inset_1px_1px_0_rgba(0,0,0,0.7),inset_-1px_-1px_0_rgba(255,255,255,0.05)] placeholder:text-rs-brown-light focus:outline-none disabled:cursor-not-allowed disabled:grayscale disabled:brightness-75 [&>span]:line-clamp-1 cursor-pointer",
       className
     )}
     {...props}
@@ -119,7 +119,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center py-1.5 px-2 pl-8 text-base text-rs-orange uppercase outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center py-1.5 px-2 pl-8 text-base text-rs-orange uppercase outline-none hover:bg-rs-brown-dark hover:text-rs-yellow focus:bg-rs-brown-dark focus:text-rs-yellow data-[disabled]:pointer-events-none data-[disabled]:grayscale data-[disabled]:brightness-75",
       className
     )}
     {...props}

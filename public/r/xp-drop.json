@@ -1,0 +1,18 @@
+{
+  "name": "xp-drop",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://runescapecn.com/r/styles/runescape.json"
+  ],
+  "files": [
+    {
+      "path": "ui/xp-drop.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface XpDropProps extends React.HTMLAttributes<HTMLSpanElement> {\n  amount: number\n  /** Skill icon or glyph shown before the number. */\n  icon?: React.ReactNode\n}\n\n/**\n * A single XP drop that floats up and disappears. Re-render with a new `key`\n * to fire another drop. Stepped timing keeps the motion choppy like the game.\n */\nconst XpDrop = React.forwardRef<HTMLSpanElement, XpDropProps>(\n  ({ className, amount, icon, ...props }, ref) => (\n    <span\n      ref={ref}\n      className={cn(\n        \"pointer-events-none inline-flex items-center gap-1 text-base text-white font-[family-name:var(--font-rs)] [text-shadow:_1px_1px_0_#000] [animation:rs-xp-drop_1.6s_steps(16)_forwards] motion-reduce:animate-none\",\n        className\n      )}\n      {...props}\n    >\n      {icon}\n      <span>+{amount.toLocaleString()}</span>\n    </span>\n  )\n)\nXpDrop.displayName = \"XpDrop\"\n\nexport { XpDrop }\n"
+    }
+  ]
+}

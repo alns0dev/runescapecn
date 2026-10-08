@@ -4,9 +4,11 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import './styles/globals.css'
 import { App } from './App.tsx'
+import { ShowcasePage } from './pages/showcase-page.tsx'
 import { DocsLayout } from './layouts/docs-layout.tsx'
 import { ComponentDocPage } from './pages/docs/components/component-doc-page.tsx'
 import { FontsPage } from './pages/docs/fonts-page.tsx'
+import { ThemesPage } from './pages/docs/themes-page.tsx'
 import { GetStartedPage } from './pages/docs/get-started-page.tsx'
 import { ChangelogPage } from './pages/docs/changelog-page.tsx'
 import { firstComponentSlug } from './docs/registry.ts'
@@ -21,6 +23,10 @@ const router = createBrowserRouter([
     element: <App />,
   },
   {
+    path: '/showcase',
+    element: <ShowcasePage />,
+  },
+  {
     path: '/docs',
     element: <DocsLayout />,
     children: [
@@ -31,6 +37,10 @@ const router = createBrowserRouter([
       {
         path: 'get-started',
         element: <GetStartedPage />,
+      },
+      {
+        path: 'themes',
+        element: <ThemesPage />,
       },
       {
         path: 'fonts',
